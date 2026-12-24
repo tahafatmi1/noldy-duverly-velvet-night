@@ -1,267 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Noldy Duverly | Official site (prototype, Velvet Night)</title>
-<meta name="description" content="Music, videos and merch from Noldy Duverly. Design prototype: Velvet Night direction. Placeholder content in [brackets].">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#12070b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312070b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='16' fill='%23d9a38c'%3END%3C/text%3E%3C/svg%3E">
-<style>
-@font-face {
-  font-family: 'Unbounded';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(fonts/unbounded-normal-300.woff2) format("woff2") format('woff2');
-  
-}
-@font-face {
-  font-family: 'Unbounded';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/unbounded-normal-400.woff2) format("woff2") format('woff2');
-  
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(fonts/dm-sans-normal-400-600.woff2) format("woff2") format('woff2');
-  
-}
-
-:root{--bg:#12070b;--surf:#1c0e13;--surf2:#28151c;--line:#3a2229;--ls:#8a6b72;--ink:#f2e6e0;--mut:#cbb6ae;--sub:#a78f89;--acc:#d9a38c;--acc-i:#12070b;
---fd:Unbounded,system-ui,sans-serif;--fb:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--dw:300;--rb:999px;--rc:24px;--cb:1px solid #3a2229;--g:clamp(24px,6.6vw,96px);--sp:clamp(72px,9vw,128px);--hdr:96px;--dock:88px}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;color-scheme:dark}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--fb);padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3,p,ul,ol,figure,fieldset{margin:0;padding:0}
-ul,ol{list-style:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--acc);color:var(--acc-i);padding:12px 16px;font-weight:600}
-.skip:focus{left:8px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--g)}
-section[id]{scroll-margin-top:var(--hdr)}
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 32px;font:600 15px/1 var(--fb);letter-spacing:0;text-transform:none;border-radius:var(--rb);text-decoration:none;border:1px solid transparent;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color .2s,border-color .2s,color .2s}
-.btn-p{background:var(--acc);color:var(--acc-i);border-color:var(--acc)}
-.btn-p:hover{filter:brightness(1.08)}
-.btn-s{background:transparent;color:var(--ink);border-color:var(--ls)}
-.btn-s:hover{border-color:var(--ink)}
-.btn-t{min-height:44px;padding:0;border-radius:0;color:var(--acc);border-bottom:1px solid var(--acc);background:none}
-.btn svg{flex:none}
-.eyebrow{font:600 12px/16px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
-.h2{font:300 clamp(28px,3.1vw,44px)/1.1 var(--fd);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
-.badge{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px;border:1px solid var(--acc);border-radius:var(--rb);font:600 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);white-space:nowrap;text-decoration:none}
-/* header */
-.hdr{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--hdr)}
-.wm{display:inline-flex;align-items:center;min-height:44px;font:300 22px/1 var(--fd);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink);justify-self:start;white-space:nowrap}
-.nav{display:flex;gap:48px}
-.nav a,.signin{font:500 14px/1 var(--fb);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.nav a:hover,.signin:hover{color:var(--acc)}
-.acts{display:flex;align-items:center;justify-content:flex-end;gap:28px}
-.acts .btn{min-height:44px;padding:0 24px;font-size:12px}
-.bagb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink)}
-/* hero */
-.hero{background:var(--bg) url(assets/hero-texture.jpg) center/cover no-repeat}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,560px);gap:clamp(40px,5.5vw,80px);align-items:center;padding-block:clamp(56px,6.7vw,96px) clamp(64px,7.8vw,112px)}
-h1.h1{font:300 clamp(40px,6.9vw,100px)/1.04 var(--fd);letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
-.h1 span{display:block}.h1 .l2{font-style:normal}
-.tag{margin-top:clamp(24px,2.8vw,40px);max-width:440px;font:400 clamp(17px,1.4vw,20px)/1.6 var(--fb);color:var(--mut);text-wrap:balance}
-.ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(28px,3.3vw,48px)}
-.portrait{width:100%;aspect-ratio:4/5;background:var(--surf2);border:var(--cb);border-radius:var(--rc);display:flex;align-items:flex-end;padding:24px;font:500 12px/16px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
-/* release */
-.band{padding-block:var(--sp)}
-.alt{background:var(--surf);border-block:1px solid var(--line)}
-.release{display:grid;grid-template-columns:minmax(0,600fr) minmax(0,640fr);gap:clamp(40px,6vw,88px);align-items:start}
-.cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--rc);border:var(--cb)}
-.meta{margin:16px 0 40px;color:var(--mut)}
-.tracks{border-top:1px solid var(--line)}
-.tracks li{border-bottom:1px solid var(--line)}
-.trk{display:grid;grid-template-columns:40px minmax(0,1fr) auto 64px;align-items:center;gap:8px;width:100%;min-height:68px;padding:0;background:none;border:0;color:var(--ink);font:500 17px/1.2 var(--fb);text-align:left;cursor:pointer}
-.trk .n{color:var(--sub);font-size:14px;display:inline-flex}
-.trk .d{font-size:14px;color:var(--sub);text-align:right;font-weight:400}
-.trk.on .n,.trk.on .t{color:var(--acc)}
-.trk .tag2{font:600 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.trk:hover .t{color:var(--acc)}
-.rel-cta{margin-top:40px}
-/* videos / merch */
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(40px,4.5vw,64px)}
-.head p.sub{margin-top:16px;color:var(--mut)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.vid{display:block;width:100%;padding:0;background:none;border:0;text-align:left;color:inherit;cursor:pointer}
-.vid .fr{position:relative;display:block}
-.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--rc);border:var(--cb)}
-.vid .badge{position:absolute;top:16px;left:16px;background:var(--bg)}
-.vid .tt,.prod .tt{display:block;margin-top:20px;font:500 18px/1.4 var(--fb)}
-.vid .mm{display:block;margin-top:4px;font-size:14px;color:var(--sub)}
-.vid:hover .tt{color:var(--acc)}
-.prod{display:block;text-decoration:none}
-.prod img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--rc);border:var(--cb)}
-.prod .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px}
-.prod .tt{margin:0}.prod .pr{color:var(--mut)}
-.prod:hover .tt{color:var(--acc)}
-/* membership */
-.mem{text-align:center}
-.mem .h2{max-width:900px;margin-inline:auto}
-.mem .lead{margin-top:24px;font-size:clamp(16px,1.3vw,18px);color:var(--mut)}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:860px;margin:clamp(40px,5vw,72px) auto clamp(32px,4vw,56px);text-align:left;border:0}
-.plan{position:relative;display:block;padding:clamp(28px,3vw,40px);border:1px solid var(--ls);border-radius:var(--rc);background:var(--surf);cursor:pointer}
-.plan input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
-.plan:has(input:checked){border:2px solid var(--acc);padding:calc(clamp(28px,3vw,40px) - 1px)}
-.plan:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:3px}
-.plan .k{font:600 12px/16px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--sub);margin-bottom:24px}
-.plan:has(input:checked) .k{color:var(--acc)}
-.plan .p{font:300 clamp(36px,3.4vw,48px)/1.1 var(--fd);color:var(--ink)}
-.plan .p small{font:400 16px/1.5 var(--fb);color:var(--mut)}
-.plan .nt{margin-top:16px;font-size:14px;line-height:1.6;color:var(--mut)}
-/* footer */
-.ftr{border-top:1px solid var(--line);padding-block:clamp(56px,6.7vw,96px) 48px}
-.ftr .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4.4vw,64px)}
-.ftr .brand{font:300 clamp(24px,2.2vw,32px)/1.1 var(--fd);text-transform:uppercase;letter-spacing:.1em}
-.ftr .about{margin-top:20px;max-width:300px;font-size:14px;line-height:1.6;color:var(--sub)}
-.ftr h2{font:600 12px/16px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
-.ftr li a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--mut);text-decoration:none}
-.ftr li a:hover{color:var(--ink)}
-/* dock */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surf)}
-.player{position:relative;display:flex;align-items:center;gap:24px;height:88px;padding:0 var(--g);background:var(--surf2);border-top:1px solid var(--ls)}
-.pl-info{display:flex;align-items:center;gap:16px;width:320px;min-width:0}
-.pl-info img{width:56px;height:56px;object-fit:cover;border-radius:50%;flex:none}
-.pl-info p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pl-t{font:500 15px/20px var(--fb)}.pl-a{font-size:13px;line-height:18px;color:var(--sub)}
-.pl-ctl{display:flex;align-items:center;gap:4px}
-.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:50%}
-.pp{width:48px;height:48px;background:var(--acc);color:var(--acc-i)}
-.pp .ico-pause,[aria-pressed="true"] .ico-play{display:none}
-[aria-pressed="true"] .ico-pause{display:inline-flex}
-.pl-bar{flex:1;display:flex;align-items:center;gap:16px;font-size:13px;color:var(--sub);min-width:0}
-.bar{flex:1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--acc)}
-.pl-sub{white-space:nowrap;min-height:44px;padding:0 16px}
-.tabs{display:none}
-/* dialog */
-dialog{max-width:min(460px,calc(100vw - 32px));padding:40px;background:var(--surf);color:var(--ink);border:1px solid var(--ls);border-radius:var(--rc)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h2{font:300 32px/1.15 var(--fd);margin-bottom:12px}
-dialog p{color:var(--mut);margin-bottom:28px}
-dialog .a{display:flex;flex-wrap:wrap;gap:12px}
-/* tablet */
-@media (max-width:1100px){.nav{gap:28px}.acts{gap:16px}.ftr .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.ftr .wrap>div:first-child{grid-column:1/-1}}
-@media (max-width:900px){
-:root{--hdr:64px;--dock:148px}
-.hdr .wrap{grid-template-columns:1fr auto}
-.nav,.signin{display:none}
-.wm{font-size:clamp(14px,4vw,18px)}
-.hero .wrap,.release{grid-template-columns:minmax(0,1fr)}
-.hero .portrait{max-width:560px}
-.cover{max-width:560px}
-.head{align-items:flex-start;flex-direction:column;gap:8px}
-.grid3.vids{grid-template-columns:minmax(0,1fr);max-width:640px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,300px);grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);margin-inline:calc(var(--g) * -1);padding-inline:var(--g);scrollbar-width:none;overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{display:none}
-.rail>*{scroll-snap-align:start}
-.plans{grid-template-columns:minmax(0,1fr);gap:16px}
-.ctas .btn,.rel-cta .btn,.mem .btn-p{width:100%}
-.btn{min-height:56px}
-.mem .btn-p{max-width:420px}
-.trk{grid-template-columns:28px minmax(0,1fr) auto;min-height:64px;font-size:16px}
-.trk .d{display:none}
-.ftr .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ftr .about{max-width:none}
-.dock{background:var(--surf)}
-.player{height:64px;gap:12px;padding:0 8px 0 var(--g)}
-.pl-info{flex:1;width:auto;gap:12px}.pl-info img{width:48px;height:48px}
-.pl-ctl .prev,.pl-ctl .next,.pl-sub,.pl-bar .tm{display:none}
-.pl-bar{position:absolute;left:0;right:0;top:0;display:block}
-.pl-bar .bar{display:block;height:2px;border-radius:0}
-.tabs{display:flex;padding:6px 4px calc(24px + env(safe-area-inset-bottom));background:var(--surf);border-top:1px solid var(--line)}
-.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;font:600 11px/1 var(--fb);color:var(--sub);text-decoration:none}
-.tabs a[aria-current="true"]{color:var(--acc)}
-}
-@media (max-width:420px){.ftr .wrap>div:not(:first-child) li a{font-size:14px}.acts .btn{padding:0 14px;font-size:12px}.wm{letter-spacing:.06em}}
-
-:root{--dock:104px}
-.dock{background:transparent;pointer-events:none}.dock>*{pointer-events:auto}
-.player{margin:0 16px 16px;border:1px solid var(--ls);border-radius:999px;padding:0 32px 0 12px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-@media (max-width:900px){
-:root{--dock:168px}
-.dock{background:var(--surf);pointer-events:auto}
-.player{margin:8px 8px 0;height:64px;padding:0 8px 0 8px}
-.pl-bar{left:28px;right:28px;top:-1px}
-.tabs{margin-top:8px}}
-
-</style>
+<title>Noldy Duverly | Music, videos and merch</title>
+<meta name="description" content="Play the songs, watch the videos and shop the merch. Design prototype.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c0711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231c0711'/%3E%3Cpath d='M9 24V8l14 16V8' fill='none' stroke='%23ff8a6b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="media/img/h-velvet.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
 </head>
-<body id="top">
+<body id="page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr"><div class="wrap">
-<a class="wm" href="#top">Noldy Duverly</a>
-<nav class="nav" aria-label="Primary"><a href="#music">Music</a><a href="#videos">Videos</a><a href="#merch">Merch</a></nav>
-<div class="acts"><a class="signin" href="#membership">Sign in</a><a class="btn btn-p" href="#membership">Try 1 day free</a><a class="bagb" href="#merch" aria-label="Bag, 0 items"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a></div>
-</div></header>
+<header class="hdr"><a class="wm" href="#top">Noldy Duverly</a><nav aria-label="Primary"><a href="#music">Music</a><a href="#videos">Videos</a><a href="#merch">Merch</a></nav><div class="acts"><button class="sign" data-join data-member>Sign in</button><button class="ic bagbtn" data-bag aria-label="Open bag"><span data-icon="bag" data-s="24"></span><i data-count hidden></i></button></div></header>
 <main id="main">
-<section class="hero" aria-labelledby="h1"><div class="wrap">
-<div><p class="eyebrow">Official site</p><h1 class="h1" id="h1"><span>Noldy</span><span class="l2">Duverly</span></h1>
-<p class="tag">Music, videos and merch, from one artist, in one place.</p>
-<div class="ctas"><a class="btn btn-p" href="#music">Listen now</a><a class="btn btn-s" href="#merch">Shop</a></div></div>
-<div class="portrait" role="img" aria-label="Placeholder: artist portrait goes here">Artist portrait</div>
-</div></section>
-<section class="band alt" id="music" aria-labelledby="h-music"><div class="wrap"><div class="release">
-<img class="cover" src="assets/cover.jpg" width="1000" height="1000" decoding="async" alt="Album cover artwork, placeholder">
-<div><p class="eyebrow">Latest release</p><h2 class="h2" id="h-music">[Album title]</h2><p class="meta">Noldy Duverly · [Year] · [N] tracks</p>
-<ol class="tracks"><li><button class="trk js-play on-first" type="button" aria-label="Play 30-second preview of [Track name 1]"><span class="n"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7V5Z" fill="currentColor"/></svg></span><span class="t">[Track name 1]</span><span class="tag2">Preview</span><span class="d">[0:00]</span></button></li><li><button class="trk js-gate" type="button" data-t="Members only" data-b="[Track name 2] is part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="n">02</span><span class="t">[Track name 2]</span><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span><span class="d">[0:00]</span></button></li><li><button class="trk js-gate" type="button" data-t="Members only" data-b="[Track name 3] is part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="n">03</span><span class="t">[Track name 3]</span><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span><span class="d">[0:00]</span></button></li><li><button class="trk js-gate" type="button" data-t="Members only" data-b="[Track name 4] is part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="n">04</span><span class="t">[Track name 4]</span><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span><span class="d">[0:00]</span></button></li><li><button class="trk js-gate" type="button" data-t="Members only" data-b="[Track name 5] is part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="n">05</span><span class="t">[Track name 5]</span><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span><span class="d">[0:00]</span></button></li><li><button class="trk js-gate" type="button" data-t="Members only" data-b="[Track name 6] is part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="n">06</span><span class="t">[Track name 6]</span><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span><span class="d">[0:00]</span></button></li></ol>
-<div class="rel-cta"><button class="btn btn-p js-play" type="button"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7V5Z" fill="currentColor"/></svg>Play 30-second preview</button></div></div>
-</div></div></section>
-<section class="band" id="videos" aria-labelledby="h-vid"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Music videos</p><h2 class="h2" id="h-vid">Watch</h2></div><button class="btn btn-t js-gate" type="button" data-t="Members only" data-b="All music videos are part of the membership. 1 day free, then [$X]/month. Cancel anytime.">All videos</button></div>
-<ul class="grid3 vids"><li><button class="vid js-gate" type="button" data-t="Members only" data-b="Music videos are part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="fr"><img src="assets/still-1.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Video still, placeholder: Dim stage lit by a single spotlight"><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span></span><span class="tt">[Video title 1]</span><span class="mm">[Duration] · [Year]</span></button></li><li><button class="vid js-gate" type="button" data-t="Members only" data-b="Music videos are part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="fr"><img src="assets/still-2.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Video still, placeholder: City lights through a rainy window"><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span></span><span class="tt">[Video title 2]</span><span class="mm">[Duration] · [Year]</span></button></li><li><button class="vid js-gate" type="button" data-t="Members only" data-b="Music videos are part of the membership. 1 day free, then [$X]/month. Cancel anytime."><span class="fr"><img src="assets/still-3.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Video still, placeholder: Empty studio with warm lamps"><span class="badge"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members</span></span><span class="tt">[Video title 3]</span><span class="mm">[Duration] · [Year]</span></button></li></ul></div></section>
-<section class="band alt" id="merch" aria-labelledby="h-merch"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Merch · Open to everyone</p><h2 class="h2" id="h-merch">Shop</h2><p class="sub">No membership needed. Anyone can buy.</p></div><a class="btn btn-t" href="#merch">Shop all</a></div>
-<ul class="grid3 rail"><li><a class="prod" href="#merch"><img src="assets/merch-hoodie.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Heavyweight hoodie, placeholder mockup"><span class="row"><span class="tt">Heavyweight hoodie</span><span class="pr">[$ Price]</span></span></a></li><li><a class="prod" href="#merch"><img src="assets/merch-vinyl.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Vinyl record, placeholder mockup"><span class="row"><span class="tt">Vinyl record</span><span class="pr">[$ Price]</span></span></a></li><li><a class="prod" href="#merch"><img src="assets/merch-tee.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Cream tee, placeholder mockup"><span class="row"><span class="tt">Cream tee</span><span class="pr">[$ Price]</span></span></a></li></ul></div></section>
-<section class="band mem" id="membership" aria-labelledby="h-mem"><div class="wrap">
-<p class="eyebrow">Membership</p><h2 class="h2" id="h-mem">1 day free, then [$X]/month</h2><p class="lead">Cancel anytime. Includes all music and music videos.</p>
-<fieldset class="plans"><legend class="sr">Choose a plan</legend>
-<label class="plan"><input type="radio" name="plan" value="monthly"><div class="k">Monthly</div><div class="p">[$X] <small>/ month</small></div><p class="nt">Billed monthly. Cancel anytime.</p></label>
-<label class="plan"><input type="radio" name="plan" value="annual" checked><div class="k">Annual</div><div class="p">[$Y] <small>/ year</small></div><p class="nt">Billed yearly. [Save Z%]. Cancel anytime.</p></label></fieldset>
-<button class="btn btn-p js-gate" type="button" data-t="Start your free day" data-b="Prototype: checkout and sign-up will go here. 1 day free, then [$X]/month, cancel anytime.">Try 1 day free</button>
-</div></section>
+<section class="hero" id="top"><img class="bgimg" src="media/img/h-velvet.webp" width="1920" height="1080" alt="An artist in a burgundy velvet tracksuit leaning on a wine-red coupe, facing a neon city at night">
+<div class="hc"><h1>Noldy<br>Duverly</h1><p>Get in. Pick the station</p></div>
+<div class="radio" id="music"><div class="rt"><img data-now-cover src="media/img/c-gold.webp" alt="" width="96" height="96"><div><output id="freq">89.1</output><b id="rname">Gold on Sunday</b></div><button class="big rb" data-toggle><span class="pi" data-s="30"></span></button></div>
+<div class="dial"><div class="ticks" aria-hidden="true"></div><div class="stn" id="stn"></div><input id="tune" type="range" min="880" max="1080" step="1" value="891" aria-label="Radio dial. Tune to a station"></div></div>
+</section>
+<section class="crate"><div class="wrap"><h2>Pull one from the crate</h2></div><div class="crow" id="list"></div></section>
+<section class="shop" id="merch"><div class="wrap"><div class="spot"><div class="stage" id="stage"><img id="simg" src="media/img/hoodie.webp" alt="" width="900" height="900"></div><div class="sinfo" id="sinfo"></div></div><div class="thumbs" id="thumbs" role="group" aria-label="Choose a piece"></div></div></section>
+<section class="beat" id="beat"><div class="wrap"><div class="bh"><h2>Make a beat for the ride</h2><p>Tap squares to place sounds, then press play. Change it while it loops</p></div><div class="mpc"><div class="lanes" id="lanes"></div><div class="bc"><button class="btn" id="bplay">Play beat</button><button class="btn alt" id="brand">Surprise me</button><button class="btn alt" id="bclr">Clear</button><label>Speed <input id="bpm" type="range" min="70" max="160" value="94"><output id="bpmo">94</output></label></div></div></div></section>
+<section class="films" id="videos"><div class="wrap"><h2>Watch from the back seat</h2><div class="fgrid" data-clips></div></div></section>
+<section class="mem" id="membership"><div class="wrap mbox"><h2>Ride with Noldy</h2><p>New songs and videos first. One day free, then $6 a month or $60 a year</p><button class="btn" data-join="year">Make your member pass</button></div></section>
 </main>
-<footer class="ftr"><div class="wrap"><div><p class="brand">Noldy Duverly</p><p class="about">The official home for music, videos and merch. © [Year] Noldy Duverly.</p></div>
-<nav aria-label="Footer"><div><h2>Listen</h2><ul><li><a href="#music">Music</a></li><li><a href="#videos">Videos</a></li><li><a href="#membership">Join</a></li></ul></div></nav><div><h2>Shop</h2><ul><li><a href="#merch">Merch</a></li><li><a href="#merch">Shipping</a></li><li><a href="#merch">Returns</a></li></ul></div><div><h2>Account</h2><ul><li><a href="#membership">Sign in</a></li><li><a href="#top">Help</a></li><li><a href="#top">Privacy</a></li></ul></div></div></footer>
-<div class="dock">
-<aside class="player" aria-label="Mini player"><div class="pl-info"><img src="assets/cover.jpg" width="56" height="56" alt=""><div style="min-width:0"><p class="pl-t">[Track name 1]</p><p class="pl-a">Noldy Duverly · Preview</p></div></div>
-<div class="pl-ctl"><button class="ib prev" type="button" aria-label="Previous track"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M17 5l-9 7 9 7V5Z"/></svg></button><button class="ib pp js-play" type="button" aria-label="Play preview" aria-pressed="false"><span class="ico-play" style="display:inline-flex"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7V5Z" fill="currentColor"/></svg></span><span class="ico-pause"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="2.4"/></svg></span></button><button class="ib next" type="button" aria-label="Next track"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M7 5l9 7-9 7V5Z"/></svg></button></div>
-<div class="pl-bar"><span class="tm" id="cur">0:00</span><div class="bar" role="progressbar" aria-label="Preview progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i id="fill"></i></div><span class="tm">0:30 preview</span></div>
-<a class="badge pl-sub" href="#membership">Subscribe for full tracks</a></aside>
-<nav class="tabs" aria-label="Tabs"><a href="#top" aria-current="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4v-9Z"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#music"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg><span>Music</span></a><a href="#videos"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9Z"/></svg><span>Videos</span></a><a href="#merch"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Shop</span></a><a href="#membership"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a></nav></div>
-<dialog id="gate" aria-labelledby="gt"><form method="dialog"><h2 id="gt">Members only</h2><p id="gb"></p><div class="a"><a class="btn btn-p" id="gcta" href="#membership">Try 1 day free</a><button class="btn btn-s" value="close">Not now</button></div></form></dialog>
-<script>
-(function(){
-var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-var dlg=$('#gate');
-function gate(t,b){$('#gt').textContent=t||'Members only';$('#gb').textContent=b||'';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
-$$('.js-gate').forEach(function(el){el.addEventListener('click',function(){gate(el.getAttribute('data-t'),el.getAttribute('data-b'))})});
-$('#gcta').addEventListener('click',function(){if(dlg.close)dlg.close()});
-var playing=false,t=0,timer=null,pp=$('.pp'),fill=$('#fill'),cur=$('#cur'),first=$('.on-first'),bar=$('.bar');
-function fmt(s){return '0:'+(s<10?'0':'')+s}
-function render(){var s=Math.floor(t);fill.style.width=(t/30*100)+'%';cur.textContent=fmt(s);bar.setAttribute('aria-valuenow',s);pp.setAttribute('aria-pressed',playing);pp.setAttribute('aria-label',playing?'Pause preview':'Play preview');first.classList.toggle('on',playing);$('.tag2',first).textContent=playing?'Playing':'Preview';$$('.rel-cta .js-play').forEach(function(b){b.lastChild.textContent=playing?'Pause preview':'Play 30-second preview'})}
-function tick(){t+=0.25;if(t>=30){stop(true);return}render()}
-function start(){playing=true;timer=setInterval(tick,250);render()}
-function stop(done){playing=false;clearInterval(timer);if(done){t=0;render();gate('Preview finished','That was the 30-second preview. Hear the full track with a membership: 1 day free, then [$X]/month.')}else render()}
-$$('.js-play').forEach(function(b){b.addEventListener('click',function(){playing?stop():start()})});
-var links=$$('.tabs a'),ids=['top','music','videos','merch','membership'];
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=ids.indexOf(e.target.id);links.forEach(function(a,j){if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -50% 0px'});ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
-})();
-</script>
+<footer class="ftr"><div class="wrap"><p class="demo">Design prototype. The songs are sample instrumentals, and the photos, products and prices are placeholders until the real ones arrive</p></div></footer>
+
+<script src="js/app.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

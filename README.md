@@ -1,33 +1,29 @@
-# Noldy Duverly: Velvet Night homepage prototype
+# Noldy Duverly: Velvet Night prototype
 
-Velvet Night: wine-black and rose-copper, light wide Unbounded type, rounded shapes and a floating player.
+Velvet Night: a night-drive theme with a car radio you tune between songs, and a 16-step beat maker.
 
-A static, responsive homepage prototype for a single-artist music platform (music, music videos and merch; members get a 1-day free trial, then a monthly subscription). One of three design directions made for client comparison.
+Static, responsive prototype of an artist site. Everything is open: full songs, videos, merch, bag, demo checkout and member pass. One of three design directions for client comparison.
 
-**Status:** design prototype. All facts the client has not supplied are shown in `[brackets]` (album title, track names, prices, years). Images are placeholders generated for this prototype, and the artist portrait is an empty slot.
+## Sample content to replace
+- **Songs:** five original instrumentals, generated for this prototype. No vocals, no samples of anyone else's music.
+- **Photos and merch:** AI-generated placeholders. The person shown is not Noldy.
+- **Song titles, product names, prices and plans:** examples only.
 
-## What is in it
-- Desktop (1440) and mobile (390) layouts from one responsive page: sticky header on desktop; on small screens a top bar, a docked mini-player and a bottom tab bar (Home, Music, Videos, Shop, Account).
-- Sections: hero, latest release with track list and locked tracks, music videos (members), merch (open to everyone), membership (monthly and annual), footer.
-- Working demo behaviour: 30-second preview simulation, "members only" dialog on locked tracks and videos, selectable plan cards.
+## What is not real yet
+Checkout takes no payment, the member pass stays in the visitor's browser, and nothing is sent to a server.
 
 ## Run it
-It has no build step. Open `index.html`, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-```
+No build step. Serve the folder with any static server. Opening `index.html` directly also works, but the visuals will not react to the music.
 
 ## Structure
 ```
-index.html   page, styles and a small script (no dependencies)
-assets/      images
-fonts/       self-hosted WOFF2 fonts (latin subset)
+index.html
+css/base.css    player, bag, dialogs (shared by all three sites)
+css/theme.css   this direction's look
+js/app.js       player, bag, checkout demo, member pass (shared)
+js/site.js      this direction's interactive feature
+media/          audio, video, images
+fonts/          self-hosted, SIL Open Font License
 ```
 
-## Before launch
-- Replace `[bracketed]` placeholders and the generated images; drop the artist portrait into the hero slot.
-- Remove `noindex` from the `<meta name="robots">` tag and delete `robots.txt` when the site goes public.
-- Checkout, sign-in and the real audio/video players are not implemented.
-
-Fonts: see each font's licence (SIL Open Font License) from Google Fonts.
+Before launch, remove the `noindex` tag in `index.html` and delete `robots.txt`.
